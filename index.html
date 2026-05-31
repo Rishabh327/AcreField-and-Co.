@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcreField & Co. | Agronomic Soil & Crop Rotation Studio</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="An advanced agronomic decision-support tool. Analyze soil nutrients and climate parameters using standard clustering models to optimize crop rotation.">
+    
+    <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="decor-line"></div>
+
+    <div class="container">
+        <!-- Minimal, Human-Designed Header -->
+        <header id="app-header">
+            <div class="header-main">
+                <span class="header-pre">AGRONOMIC DECISION STUDIO</span>
+                <div class="logo">
+                    <h1>AcreField <span class="serif">&amp; Co.</span></h1>
+                </div>
+            </div>
+            <div class="header-meta">
+                <span class="meta-label">CLUSTERING ENGINE</span>
+                <span class="meta-status">ACTIVE</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace Layout -->
+        <div class="workspace-grid">
+            
+            <!-- Left Panel: Soil Controls -->
+            <aside class="panel controls-panel" id="input-console-section">
+                <div class="panel-header">
+                    <h2>Soil Parameter Console</h2>
+                    <p class="panel-intro">Calibrate the environmental inputs below to classify the active soil sample profile.</p>
+                </div>
+                
+                <!-- Soil Presets -->
+                <div class="presets-section">
+                    <span class="section-label">Select Standard Soil Profile</span>
+                    <div class="preset-links">
+                        <button type="button" class="preset-link-btn" data-preset="sandy-arid">Arid Sandy Loam</button>
+                        <button type="button" class="preset-link-btn" data-preset="clay-rainy">Alluvial Heavy Clay</button>
+                        <button type="button" class="preset-link-btn" data-preset="loam-balanced">Balanced Silty Loam</button>
+                        <button type="button" class="preset-link-btn" data-preset="delta-rice">Deltaic Wetlands</button>
+                    </div>
+                </div>
+
+                <form id="soil-form" class="soil-form">
+                    
+                    <!-- N (Nitrogen) -->
+                    <div class="control-group">
+                        <div class="control-label-row">
+                            <label for="input-N">Nitrogen Content <span class="chemical">(N)</span></label>
+                            <span class="control-val"><span id="val-N">50</span> <span class="unit">ppm</span></span>
+                        </div>
+                        <input type="range" id="input-N" name="N" min="0" max="150" value="50" class="custom-range">
+                        <span class="control-hint">Primary nutrient driving leaf growth and green crop canopy.</span>
+                    </div>
+
+                    <!-- P (Phosphorus) -->
+                    <div class="control-group">
+                        <div class="control-label-row">
+                            <label for="input-P">Phosphorus Content <span class="chemical">(P)</span></label>
+                            <span class="control-val"><span id="val-P">40</span> <span class="unit">ppm</span></span>
+                        </div>
+                        <input type="range" id="input-P" name="P" min="5" max="145" value="40" class="custom-range">
+                        <span class="control-hint">Vital for root elongation, flowering, and cellular energy transfer.</span>
+                    </div>
+
+                    <!-- K (Potassium) -->
+                    <div class="control-group">
+                        <div class="control-label-row">
+                            <label for="input-K">Potassium Content <span class="chemical">(K)</span></label>
+                            <span class="control-val"><span id="val-K">40</span> <span class="unit">ppm</span></span>
+                        </div>
+                        <input type="range" id="input-K" name="K" min="5" max="205" value="40" class="custom-range">
+                        <span class="control-hint">Governs plant water regulation, enzyme activation, and disease resilience.</span>
+                    </div>
+
+                    <!-- Temperature -->
+                    <div class="control-group">
+                        <div class="control-label-row">
+                            <label for="input-temperature">Mean Temperature</label>
+                            <span class="control-val"><span id="val-temperature">25.0</span> <span class="unit">°C</span></span>
+                        </div>
+                        <input type="range" id="input-temperature" name="temperature" min="8" max="45" value="25.0" step="0.5" class="custom-range">
+                        <span class="control-hint">Averages influencing metabolic transpiration rates.</span>
+                    </div>
+
+                    <!-- Humidity -->
+                    <div class="control-group">
+                        <div class="control-label-row">
+                            <label for="input-humidity">Atmospheric Humidity</label>
+                            <span class="control-val"><span id="val-humidity">60</span> <span class="unit">%</span></span>
+                        </div>
+                        <input type="range" id="input-humidity" name="humidity" min="14" max="100" value="60" class="custom-range">
+                        <span class="control-hint">Relative moisture levels affecting foliage growth conditions.</span>
+                    </div>
+
+                    <!-- pH -->
+                    <div class="control-group">
+                        <div class="control-label-row">
+                            <label for="input-ph">Soil pH Level</label>
+                            <span class="control-val"><span id="val-ph">6.5</span> <span class="unit">pH</span></span>
+                        </div>
+                        <input type="range" id="input-ph" name="ph" min="3.5" max="10" value="6.5" step="0.1" class="custom-range">
+                        <span class="control-hint">Acidity or alkalinity level dictating macro-nutrient availability.</span>
+                    </div>
+
+                    <!-- Rainfall -->
+                    <div class="control-group">
+                        <div class="control-label-row">
+                            <label for="input-rainfall">Annual Precipitation</label>
+                            <span class="control-val"><span id="val-rainfall">100</span> <span class="unit">mm</span></span>
+                        </div>
+                        <input type="range" id="input-rainfall" name="rainfall" min="20" max="300" value="100" class="custom-range">
+                        <span class="control-hint">Water volume received, determining soil drainage and irrigation needs.</span>
+                    </div>
+                </form>
+            </aside>
+            
+            <!-- Right Panel: Diagnostics & Outputs -->
+            <div class="output-column">
+                
+                <!-- Classification Diagnostic Report -->
+                <section class="panel report-panel" id="match-results-section">
+                    <div class="report-meta-row">
+                        <span class="report-id">SAMPLE #7301</span>
+                        <span class="report-status-pill">CLASSIFIED</span>
+                    </div>
+                    
+                    <div class="report-body">
+                        <div class="report-icon" id="cluster-icon-svg">
+                            <!-- Injected by app.js (Sleek minimalist icon) -->
+                        </div>
+                        <div class="report-details">
+                            <span class="report-tag">PRIMARY SOIL PROFILE TYPE</span>
+                            <h3 id="cluster-title" class="report-title">Analyzing...</h3>
+                            <p id="cluster-description" class="report-desc">Determining soil taxonomic classification based on cluster distances.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Sleek Cluster Distance Meters -->
+                    <div class="metric-section">
+                        <span class="section-label">Relative Mathematical Fit (Cluster Centroids)</span>
+                        <div class="distance-grid" id="distance-meters-container">
+                            <!-- Populated by app.js -->
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Comparison Visualization -->
+                <section class="panel visualization-panel" id="analytics-section">
+                    <div class="panel-header-row">
+                        <div>
+                            <h2>Soil Fingerprint Diagnostic</h2>
+                            <p class="panel-intro">Comparative mapping of your input parameters against matched cluster centroids.</p>
+                        </div>
+                        <div class="display-toggle">
+                            <button type="button" class="toggle-btn active" data-chart="radar">Radar Plot</button>
+                            <button type="button" class="toggle-btn" data-chart="bar">Column View</button>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="soilChart"></canvas>
+                    </div>
+                </section>
+                
+                <!-- Recommended Crops Panel -->
+                <section class="panel crops-panel" id="crops-section">
+                    <div class="panel-header">
+                        <h2>Optimal Cultivation Catalog</h2>
+                        <p class="panel-intro">Crops demonstrating the highest compatibility with the matched cluster profile (Cluster <span id="active-cluster-num">-</span>).</p>
+                    </div>
+                    
+                    <div class="crops-listing" id="recommended-crops-grid">
+                        <!-- Populated by app.js -->
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- Dynamic Rotation Planner -->
+        <section class="panel planner-panel" id="rotation-planner-section">
+            <div class="panel-header-wide">
+                <span class="editorial-badge">STEWARDSHIP WORKFLOW</span>
+                <h2>Stewardship Rotation Planner</h2>
+                <p class="panel-intro">Select a recently harvested crop. The system will compute a balanced, restorative 4-step crop rotation plan using model centroids to avoid nutrient depletion.</p>
+            </div>
+            
+            <div class="planner-layout">
+                <div class="crop-selector-container">
+                    <label for="prev-crop-select">Lately Cultivated Crop</label>
+                    <div class="select-wrapper">
+                        <select id="prev-crop-select" class="clean-select">
+                            <option value="">-- Choose harvested crop --</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="rotation-view-box" id="rotation-flow-display">
+                    <!-- Dynamic timeline populated by app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Scientific Lab & Model Diagnostics -->
+        <section class="panel scientific-panel" id="algo-lab-section">
+            <div class="panel-header-wide">
+                <span class="editorial-badge">MATHEMATICAL VERIFICATION</span>
+                <h2>Model Diagnostics & Performance</h2>
+                <p class="panel-intro">An objective comparison between K-Means and Agglomerative Hierarchical Clustering models trained on soil data.</p>
+            </div>
+
+            <div class="scientific-grid">
+                
+                <!-- Metrics Table -->
+                <div class="science-card table-card">
+                    <h3>Clustering Accuracy Metrics</h3>
+                    <div class="clean-table-container">
+                        <table class="clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Clustering Metric</th>
+                                    <th>K-Means (k=4)</th>
+                                    <th>Hierarchical (k=4)</th>
+                                    <th>Optimal Model</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="metric-name" title="Indicates separation distance between clusters (range: -1 to 1). Higher is better.">
+                                        Silhouette Coefficient
+                                    </td>
+                                    <td id="km-sil-val">-</td>
+                                    <td id="agg-sil-val">-</td>
+                                    <td class="winner-highlight" id="sil-winner">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="metric-name" title="Indicates similarity of clusters. Lower is better.">
+                                        Davies-Bouldin Index
+                                    </td>
+                                    <td id="km-db-val">-</td>
+                                    <td id="agg-db-val">-</td>
+                                    <td class="winner-highlight" id="db-winner">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="verdict-box">
+                        <span class="verdict-label">AGRONOMIC DIAGNOSTIC SUMMARY</span>
+                        <p id="verdict-summary">Analyzing validation profiles...</p>
+                    </div>
+                </div>
+
+                <!-- Sleek Interactive Dendrogram View -->
+                <div class="science-card dendrogram-card">
+                    <h3>Hierarchical Taxonomy Tree</h3>
+                    <p class="card-intro">This dendrogram demonstrates the structural hierarchy of how individual crops merge into major agronomic categories based on Euclidean distance.</p>
+                    
+                    <div class="dendrogram-canvas">
+                        <svg viewBox="0 0 400 180" class="dendrogram-svg">
+                            <!-- Root node -->
+                            <line x1="200" y1="15" x2="200" y2="40" class="dendro-path" />
+                            
+                            <!-- Level 1 split -->
+                            <line x1="95" y1="40" x2="305" y2="40" class="dendro-path" />
+                            <line x1="95" y1="40" x2="95" y2="75" class="dendro-path" />
+                            <line x1="305" y1="40" x2="305" y2="75" class="dendro-path" />
+                            
+                            <!-- Level 2 split left -->
+                            <line x1="45" y1="75" x2="145" y2="75" class="dendro-path" />
+                            <line x1="45" y1="75" x2="45" y2="120" class="dendro-path" />
+                            <line x1="145" y1="75" x2="145" y2="120" class="dendro-path" />
+                            
+                            <!-- Level 2 split right -->
+                            <line x1="255" y1="75" x2="355" y2="75" class="dendro-path" />
+                            <line x1="255" y1="75" x2="255" y2="120" class="dendro-path" />
+                            <line x1="355" y1="75" x2="355" y2="120" class="dendro-path" />
+                            
+                            <!-- Terminal Labels -->
+                            <text x="45" y="145" class="dendro-text" text-anchor="middle">Leguminous Pulses</text>
+                            <text x="145" y="145" class="dendro-text" text-anchor="middle">Tropical Fruits</text>
+                            <text x="255" y="145" class="dendro-text" text-anchor="middle">Cereal Grains</text>
+                            <text x="355" y="145" class="dendro-text" text-anchor="middle">Specialty Crops</text>
+                            
+                            <!-- Subtle measurement scale -->
+                            <line x1="15" y1="15" x2="15" y2="135" class="scale-axis" />
+                            <line x1="12" y1="15" x2="18" y2="15" class="scale-axis" />
+                            <line x1="12" y1="75" x2="18" y2="75" class="scale-axis" />
+                            <line x1="12" y1="135" x2="18" y2="135" class="scale-axis" />
+                            <text x="8" y="75" class="scale-label" transform="rotate(-90 8 75)" text-anchor="middle">Euclidean Linkage Distance</text>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Minimal Footer -->
+        <footer id="app-footer">
+            <p>Designed by AcreField &amp; Co. Technical Agronomic Planners. Open-access study material.</p>
+            <div class="footer-meta-links">
+                <a href="#" id="view-dataset-btn">Dataset Reference</a>
+                <span class="bullet">•</span>
+                <a href="#" id="view-model-btn">Model Specifications</a>
+                <span class="bullet">•</span>
+                <a href="https://colab.research.google.com" target="_blank" rel="noopener">Colab Source</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Script Imports -->
+    <script src="model_metadata.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
